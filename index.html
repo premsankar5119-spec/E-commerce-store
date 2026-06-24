@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduReg - A modern, responsive Student Registration System for managing, filtering, and exporting student data.">
+  <title>EduReg - Student Registration System</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- jsPDF & jsPDF-AutoTable for direct PDF downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <span class="brand-name">EduReg</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebar-close" aria-label="Close sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-view="dashboard" id="nav-dashboard">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-view="list" id="nav-list">
+              <i data-lucide="users"></i>
+              <span>Student Directory</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-view="form" id="nav-form">
+              <i data-lucide="user-plus"></i>
+              <span>Register Student</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+          <div class="toggle-icon sun">
+            <i data-lucide="sun"></i>
+          </div>
+          <div class="toggle-icon moon">
+            <i data-lucide="moon"></i>
+          </div>
+          <span class="theme-text">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Top Navigation Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="hamburger-menu" id="hamburger-menu" aria-label="Open navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <h1 class="header-title" id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <div class="time-display" id="time-display">2026-06-24 23:30</div>
+          <div class="user-profile">
+            <div class="user-avatar">
+              <span>AD</span>
+            </div>
+            <div class="user-info">
+              <span class="user-name">Admin Portal</span>
+              <span class="user-role">Registrar</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-container">
+        
+        <!-- ============================================== -->
+        <!-- VIEW 1: DASHBOARD -->
+        <!-- ============================================== -->
+        <section id="view-dashboard" class="content-view active">
+          
+          <!-- Key Statistics Cards -->
+          <div class="stats-grid">
+            <div class="stat-card total-students-card">
+              <div class="card-wave-bg"></div>
+              <div class="stat-card-body">
+                <div class="stat-info">
+                  <span class="stat-label">Total Registered Students</span>
+                  <h2 class="stat-number" id="stat-total-count">0</h2>
+                </div>
+                <div class="stat-icon-wrapper">
+                  <i data-lucide="users-round"></i>
+                </div>
+              </div>
+              <div class="stat-card-footer">
+                <span class="stat-trend positive">
+                  <i data-lucide="arrow-up-right"></i>
+                  <span>Active Database</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-body">
+                <div class="stat-info">
+                  <span class="stat-label">Featured Department</span>
+                  <h2 class="stat-number" id="stat-top-dept">-</h2>
+                </div>
+                <div class="stat-icon-wrapper secondary">
+                  <i data-lucide="award"></i>
+                </div>
+              </div>
+              <div class="stat-card-footer">
+                <span class="stat-footer-text" id="stat-top-dept-sub">Highest registration count</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-body">
+                <div class="stat-info">
+                  <span class="stat-label">Senior Class (Year 4)</span>
+                  <h2 class="stat-number" id="stat-seniors-count">0</h2>
+                </div>
+                <div class="stat-icon-wrapper accent">
+                  <i data-lucide="graduation-cap"></i>
+                </div>
+              </div>
+              <div class="stat-card-footer">
+                <span class="stat-footer-text" id="stat-seniors-percent">0% of total students</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts and Activity Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Department Distribution Chart -->
+            <div class="dashboard-card department-distribution">
+              <div class="card-header">
+                <h3 class="card-title">Department Distribution</h3>
+                <i data-lucide="pie-chart" class="header-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="chart-list" id="dept-chart-container">
+                  <!-- JS Dynamic Content -->
+                  <div class="empty-state-small">
+                    <p>No student data available to display distribution.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Year Distribution Chart -->
+            <div class="dashboard-card year-distribution">
+              <div class="card-header">
+                <h3 class="card-title">Academic Year Distribution</h3>
+                <i data-lucide="bar-chart-3" class="header-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="chart-list-horizontal" id="year-chart-container">
+                  <!-- JS Dynamic Content -->
+                  <div class="empty-state-small">
+                    <p>No student data available to display distribution.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity List -->
+            <div class="dashboard-card recent-students-card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Registrations</h3>
+                <button class="btn btn-text" id="btn-view-all-recent">View All</button>
+              </div>
+              <div class="card-body">
+                <div class="recent-list" id="recent-students-list">
+                  <!-- JS Dynamic Content -->
+                  <div class="empty-state-small">
+                    <p>No recently registered students.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 2: STUDENT DIRECTORY (TABLE) -->
+        <!-- ============================================== -->
+        <section id="view-list" class="content-view">
+          
+          <!-- Filters & Actions Toolbar -->
+          <div class="toolbar-card">
+            <div class="toolbar-top">
+              <div class="search-box-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search by name, roll number, or email...">
+              </div>
+              
+              <div class="filter-group">
+                <div class="select-wrapper">
+                  <select id="filter-department">
+                    <option value="">All Departments</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Chemical Engineering">Chemical Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Business Administration">Business Administration</option>
+                  </select>
+                </div>
+                <div class="select-wrapper">
+                  <select id="filter-year">
+                    <option value="">All Years</option>
+                    <option value="1">First Year (Freshman)</option>
+                    <option value="2">Second Year (Sophomore)</option>
+                    <option value="3">Third Year (Junior)</option>
+                    <option value="4">Fourth Year (Senior)</option>
+                  </select>
+                </div>
+                <button class="btn btn-secondary btn-icon-only" id="btn-clear-filters" title="Clear Filters" disabled>
+                  <i data-lucide="filter-x"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar-actions">
+              <div class="export-actions">
+                <button class="btn btn-outline" id="btn-export-csv">
+                  <i data-lucide="file-spreadsheet"></i>
+                  <span>Export CSV</span>
+                </button>
+                <button class="btn btn-outline" id="btn-export-pdf">
+                  <i data-lucide="file-text"></i>
+                  <span>Export PDF</span>
+                </button>
+              </div>
+              <button class="btn btn-primary" id="btn-add-student-shortcut">
+                <i data-lucide="plus"></i>
+                <span>Add Student</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="table-container-card">
+            <div class="table-responsive">
+              <table class="students-table" id="students-table">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="name">
+                      <div class="header-cell-content">Name <i data-lucide="chevrons-up-down"></i></div>
+                    </th>
+                    <th class="sortable" data-sort="rollNumber">
+                      <div class="header-cell-content">Roll Number <i data-lucide="chevrons-up-down"></i></div>
+                    </th>
+                    <th class="sortable" data-sort="department">
+                      <div class="header-cell-content">Department <i data-lucide="chevrons-up-down"></i></div>
+                    </th>
+                    <th class="sortable" data-sort="year">
+                      <div class="header-cell-content">Year <i data-lucide="chevrons-up-down"></i></div>
+                    </th>
+                    <th class="sortable" data-sort="email">
+                      <div class="header-cell-content">Email <i data-lucide="chevrons-up-down"></i></div>
+                    </th>
+                    <th>Phone Number</th>
+                    <th class="actions-column">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-table-body">
+                  <!-- JS Dynamic Content -->
+                </tbody>
+              </table>
+              
+              <!-- Empty State -->
+              <div class="empty-state-large hidden" id="table-empty-state">
+                <div class="empty-icon-wrapper">
+                  <i data-lucide="users"></i>
+                </div>
+                <h3>No Students Found</h3>
+                <p>We couldn't find any students matching your criteria. Try adjusting your search query or filters.</p>
+                <button class="btn btn-primary" id="btn-reset-filters">Reset Filters</button>
+              </div>
+            </div>
+
+            <!-- Table Pagination and Details -->
+            <div class="table-footer" id="table-pagination-container">
+              <div class="table-info">
+                Showing <span id="paginated-start">0</span> to <span id="paginated-end">0</span> of <span id="paginated-total">0</span> entries
+              </div>
+              <div class="pagination-controls">
+                <button class="btn btn-icon-only pagination-btn" id="pagination-prev" aria-label="Previous Page">
+                  <i data-lucide="chevron-left"></i>
+                </button>
+                <div class="pagination-pages" id="pagination-pages">
+                  <!-- Page numbers dynamically populated -->
+                </div>
+                <button class="btn btn-icon-only pagination-btn" id="pagination-next" aria-label="Next Page">
+                  <i data-lucide="chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 3: REGISTRATION & EDIT FORM -->
+        <!-- ============================================== -->
+        <section id="view-form" class="content-view">
+          <div class="form-container-wrapper">
+            <div class="form-card">
+              <div class="form-card-header">
+                <div class="form-title-wrapper">
+                  <div class="form-icon-container">
+                    <i data-lucide="user-cog" id="form-header-icon"></i>
+                  </div>
+                  <div>
+                    <h2 class="form-card-title" id="form-title">Student Registration</h2>
+                    <p class="form-card-subtitle" id="form-subtitle">Fill in the fields below to register a new student record.</p>
+                  </div>
+                </div>
+                <button class="btn btn-secondary btn-icon-only" id="btn-back-to-list" title="Back to Directory">
+                  <i data-lucide="arrow-left"></i>
+                </button>
+              </div>
+              
+              <form class="student-form" id="student-form" novalidate>
+                <!-- Hidden input for edit mode ID tracking -->
+                <input type="hidden" id="student-id">
+                
+                <div class="form-grid">
+                  <!-- Full Name Field -->
+                  <div class="form-group" id="group-name">
+                    <label for="student-name">Full Name <span class="required">*</span></label>
+                    <div class="input-container">
+                      <i data-lucide="user" class="input-icon"></i>
+                      <input type="text" id="student-name" placeholder="John Doe" required>
+                      <i data-lucide="alert-circle" class="validation-status-icon error-icon"></i>
+                      <i data-lucide="check-circle-2" class="validation-status-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text error-text">Name is required and should contain only alphabets and spaces.</span>
+                  </div>
+
+                  <!-- Roll Number Field -->
+                  <div class="form-group" id="group-roll">
+                    <label for="student-roll">Roll Number <span class="required">*</span></label>
+                    <div class="input-container">
+                      <i data-lucide="id-card" class="input-icon"></i>
+                      <input type="text" id="student-roll" placeholder="CS2026001" required>
+                      <i data-lucide="alert-circle" class="validation-status-icon error-icon"></i>
+                      <i data-lucide="check-circle-2" class="validation-status-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text error-text" id="roll-error-msg">Roll number is required.</span>
+                  </div>
+
+                  <!-- Department Dropdown -->
+                  <div class="form-group" id="group-department">
+                    <label for="student-department">Department <span class="required">*</span></label>
+                    <div class="select-container">
+                      <i data-lucide="building" class="input-icon"></i>
+                      <select id="student-department" required>
+                        <option value="" disabled selected>Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Chemical Engineering">Chemical Engineering</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Business Administration">Business Administration</option>
+                      </select>
+                      <i data-lucide="alert-circle" class="validation-status-icon error-icon"></i>
+                      <i data-lucide="check-circle-2" class="validation-status-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text error-text">Please select a department.</span>
+                  </div>
+
+                  <!-- Academic Year Dropdown -->
+                  <div class="form-group" id="group-year">
+                    <label for="student-year">Academic Year <span class="required">*</span></label>
+                    <div class="select-container">
+                      <i data-lucide="calendar" class="input-icon"></i>
+                      <select id="student-year" required>
+                        <option value="" disabled selected>Select Academic Year</option>
+                        <option value="1">First Year (Freshman)</option>
+                        <option value="2">Second Year (Sophomore)</option>
+                        <option value="3">Third Year (Junior)</option>
+                        <option value="4">Fourth Year (Senior)</option>
+                      </select>
+                      <i data-lucide="alert-circle" class="validation-status-icon error-icon"></i>
+                      <i data-lucide="check-circle-2" class="validation-status-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text error-text">Please select an academic year.</span>
+                  </div>
+
+                  <!-- Email Address Field -->
+                  <div class="form-group" id="group-email">
+                    <label for="student-email">Email Address <span class="required">*</span></label>
+                    <div class="input-container">
+                      <i data-lucide="mail" class="input-icon"></i>
+                      <input type="email" id="student-email" placeholder="john.doe@example.com" required>
+                      <i data-lucide="alert-circle" class="validation-status-icon error-icon"></i>
+                      <i data-lucide="check-circle-2" class="validation-status-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text error-text">Please enter a valid email address (e.g., student@domain.com).</span>
+                  </div>
+
+                  <!-- Phone Number Field -->
+                  <div class="form-group" id="group-phone">
+                    <label for="student-phone">Phone Number <span class="required">*</span></label>
+                    <div class="input-container">
+                      <i data-lucide="phone" class="input-icon"></i>
+                      <input type="tel" id="student-phone" placeholder="9876543210" required>
+                      <i data-lucide="alert-circle" class="validation-status-icon error-icon"></i>
+                      <i data-lucide="check-circle-2" class="validation-status-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text error-text">Please enter a valid 10-digit phone number.</span>
+                  </div>
+                </div>
+
+                <!-- Form Controls -->
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary" id="btn-form-cancel">Cancel</button>
+                  <button type="button" class="btn btn-outline" id="btn-form-reset">Reset</button>
+                  <button type="submit" class="btn btn-primary" id="btn-form-submit">Register Student</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Toast Alerts Wrapper -->
+  <div class="toast-wrapper" id="toast-wrapper">
+    <!-- Toasts are dynamically added here -->
+  </div>
+
+  <!-- Custom script file -->
+  <script src="app.js"></script>
+</body>
+</html>

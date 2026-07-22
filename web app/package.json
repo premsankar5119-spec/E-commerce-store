@@ -1,0 +1,26 @@
+{
+  "name": "auramart-ecommerce",
+  "version": "1.0.0",
+  "description": "Modern Premium Full-Stack E-Commerce Platform with Express.js, SQLite/JSON DB, and Responsive Glassmorphism UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "express",
+    "javascript",
+    "glassmorphism",
+    "fullstack",
+    "admin-dashboard"
+  ],
+  "author": "Antigravity AI",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3"
+  }
+}

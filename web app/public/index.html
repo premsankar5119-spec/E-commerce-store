@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraMart - Premium Full-Stack E-Commerce Experience</title>
+
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Discover premium high-performance electronics, audio gear, smart home tech, and lifestyle accessories at AuraMart. Free shipping & 2-year warranty.">
+  <meta name="keywords" content="e-commerce, headphones, smartwatch, electronics, luxury fashion, smart home, AuraMart">
+  <meta name="author" content="AuraMart Team">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="AuraMart - Premium E-Commerce Experience">
+  <meta property="og:description" content="Shop state-of-the-art products with instant search, glassmorphism UI, smooth checkout, and 24/7 AI assistance.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "name": "AuraMart",
+    "url": "http://localhost:3000",
+    "description": "Premium full-stack e-commerce web platform.",
+    "currenciesAccepted": "USD, EUR, GBP, INR",
+    "paymentAccepted": "Credit Card, PayPal, Razorpay, UPI, Cash on Delivery"
+  }
+  </script>
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Custom CSS Design System -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span><i class="fa-solid fa-bolt"></i> FLASH SALE: Up to 30% OFF on Premium Audio Gear!</span>
+    <span>Use Code: <strong>WELCOME10</strong> for extra 10% off</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="#" class="brand-logo" id="logoLink">
+        <i class="fa-solid fa-microchip"></i>
+        <span>Aura<span class="gradient-text">Mart</span></span>
+      </a>
+
+      <!-- Search Bar with Instant Autocomplete & Voice Search -->
+      <div class="search-wrapper">
+        <div class="search-input-group">
+          <input type="text" id="searchInput" placeholder="Search headphones, smartwatches, gear..." autocomplete="off">
+          <button type="button" id="voiceSearchBtn" title="Voice Search Simulation"><i class="fa-solid fa-microphone"></i></button>
+          <button type="button" id="searchSubmitBtn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="search-suggestions-dropdown" id="searchSuggestions"></div>
+      </div>
+
+      <!-- Navigation Control Actions -->
+      <div class="nav-actions">
+        <!-- Currency Selector -->
+        <select class="nav-select" id="currencySelect">
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="INR">₹ INR</option>
+        </select>
+
+        <!-- Language Selector -->
+        <select class="nav-select" id="langSelect">
+          <option value="EN">EN</option>
+          <option value="ES">ES</option>
+          <option value="FR">FR</option>
+        </select>
+
+        <!-- Theme Toggler (Dark/Light) -->
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Admin View Switcher Toggle -->
+        <button class="icon-btn" id="adminViewBtn" title="Admin Dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button class="icon-btn" id="wishlistBtn" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="icon-btn" id="cartToggleBtn" title="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+
+        <!-- User Profile Dropdown -->
+        <button class="icon-btn" id="userMenuBtn" title="Account">
+          <i class="fa-regular fa-user"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic View Container -->
+  <main id="mainAppContent">
+
+    <!-- HERO CAROUSEL SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="swiper swiper-hero">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide hero-slide" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=80');">
+              <div class="hero-content">
+                <span class="hero-tag">Acoustic Excellence</span>
+                <h1 class="hero-title">Aura Noise-Canceling Wireless Headphones</h1>
+                <p class="hero-desc">Immerse yourself in pure studio sound with active noise cancellation and 40-hour battery life.</p>
+                <button class="btn-primary" onclick="window.AuraApp.openProductModal('prod_1')">
+                  Shop Now - $299.99 <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide hero-slide" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80');">
+              <div class="hero-content">
+                <span class="hero-tag">Next-Gen Wearable</span>
+                <h1 class="hero-title">Lumina Smartwatch Series X</h1>
+                <p class="hero-desc">Sapphire AMOLED curved screen with real-time ECG monitoring & 5-day battery power.</p>
+                <button class="btn-primary" onclick="window.AuraApp.openProductModal('prod_2')">
+                  Explore Series X <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASH SALES & LIVE COUNTDOWN TIMER -->
+    <section class="container">
+      <div class="flash-sales-banner">
+        <div class="flash-title-group">
+          <h2>⚡ Flash Sale Ends Soon</h2>
+          <p style="color: var(--text-secondary);">Limited stock available. Grab exclusive discounts before time runs out!</p>
+        </div>
+        <div class="countdown-timer" id="flashTimer">
+          <div class="timer-box"><span id="timerHours">08</span><label>Hours</label></div>
+          <div class="timer-box"><span id="timerMins">42</span><label>Mins</label></div>
+          <div class="timer-box"><span id="timerSecs">19</span><label>Secs</label></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="container" style="margin-bottom: 60px;">
+      <div class="section-header">
+        <div>
+          <span class="product-category">Explore Collections</span>
+          <h2>Shop by Category</h2>
+        </div>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- MAIN PRODUCT CATALOG & FILTERS -->
+    <section class="container">
+      <div class="section-header">
+        <div>
+          <span class="product-category">Curated Selection</span>
+          <h2>Our Products</h2>
+        </div>
+        <div class="view-mode-btns">
+          <button class="icon-btn active" id="gridViewBtn" title="Grid View"><i class="fa-solid fa-grip"></i></button>
+          <button class="icon-btn" id="listViewBtn" title="List View"><i class="fa-solid fa-list"></i></button>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <!-- Filter Sidebar -->
+        <aside class="glass-panel filter-sidebar">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 20px;">Filters</h3>
+
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <h4 class="filter-title">Category</h4>
+            <div id="categoryFilterList">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-group">
+            <h4 class="filter-title">Price Range</h4>
+            <input type="range" id="priceRangeSlider" min="10" max="500" value="500" style="width: 100%;">
+            <div class="price-range-inputs">
+              <span>Max: $<strong id="priceRangeLabel">500</strong></span>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-group">
+            <h4 class="filter-title">Minimum Rating</h4>
+            <select class="nav-select" id="ratingFilterSelect" style="width: 100%;">
+              <option value="0">All Ratings</option>
+              <option value="4.5">★ 4.5 & Above</option>
+              <option value="4.0">★ 4.0 & Above</option>
+            </select>
+          </div>
+
+          <!-- Sort Options -->
+          <div class="filter-group">
+            <h4 class="filter-title">Sort By</h4>
+            <select class="nav-select" id="sortSelect" style="width: 100%;">
+              <option value="newest">Featured & Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="popular">Most Popular</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" id="resetFiltersBtn" style="width: 100%; justify-content: center;">
+            Reset All Filters
+          </button>
+        </aside>
+
+        <!-- Product Cards Container -->
+        <div>
+          <div class="products-grid" id="productsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER TESTIMONIALS -->
+    <section class="container" style="margin-bottom: 80px;">
+      <div class="glass-panel" style="padding: 40px; text-align: center;">
+        <span class="product-category">What Our Customers Say</span>
+        <h2 style="font-family: var(--font-heading); margin-bottom: 30px;">Trusted by 50,000+ Tech Enthusiasts</h2>
+        <div style="max-width: 700px; margin: 0 auto;">
+          <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 20px; color: var(--text-secondary);">
+            "AuraMart provides the smoothest shopping experience I've ever seen online. The Noise-Canceling headphones are unbelievable!"
+          </p>
+          <strong>— Marcus Vance, Verified Buyer</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="container" style="margin-bottom: 80px;">
+      <div class="section-header" style="text-align: center; display: block;">
+        <span class="product-category">Got Questions?</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+        <div class="glass-panel" style="padding: 20px;">
+          <h4 style="margin-bottom: 8px;"><i class="fa-solid fa-truck-fast" style="color: var(--accent-primary);"></i> How long does shipping take?</h4>
+          <p style="color: var(--text-secondary);">Standard delivery takes 2-4 business days. Express overnight shipping is available at checkout.</p>
+        </div>
+        <div class="glass-panel" style="padding: 20px;">
+          <h4 style="margin-bottom: 8px;"><i class="fa-solid fa-shield-halved" style="color: var(--accent-primary);"></i> What is the warranty policy?</h4>
+          <p style="color: var(--text-secondary);">All AuraMart products include a complimentary 2-Year International Hardware Warranty and 30-day money-back guarantee.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALS CONTAINER -->
+
+  <!-- 1. Product Details Quick View Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-content" style="max-width: 900px;">
+      <button class="modal-close-btn" onclick="window.AuraApp.closeModal('productModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="productModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Auth Modal (Login / Register) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-content" style="max-width: 450px;">
+      <button class="modal-close-btn" onclick="window.AuraApp.closeModal('authModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="authModalBody">
+        <h2 style="font-family: var(--font-heading); margin-bottom: 20px; text-align: center;" id="authModalTitle">Sign In</h2>
+        <form id="authForm">
+          <div style="margin-bottom: 16px;" id="nameFieldGroup">
+            <label style="display: block; margin-bottom: 6px; font-size: 0.9rem;">Full Name</label>
+            <input type="text" id="authName" class="search-input-group" style="width:100%; padding: 12px; background: var(--bg-tertiary); color: var(--text-primary); border-radius: var(--radius-sm);">
+          </div>
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; margin-bottom: 6px; font-size: 0.9rem;">Email Address</label>
+            <input type="email" id="authEmail" required class="search-input-group" style="width:100%; padding: 12px; background: var(--bg-tertiary); color: var(--text-primary); border-radius: var(--radius-sm);">
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 6px; font-size: 0.9rem;">Password</label>
+            <input type="password" id="authPassword" required class="search-input-group" style="width:100%; padding: 12px; background: var(--bg-tertiary); color: var(--text-primary); border-radius: var(--radius-sm);">
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;" id="authSubmitBtn">Login</button>
+        </form>
+        <p style="text-align: center; margin-top: 16px; font-size: 0.9rem; color: var(--text-secondary);">
+          <span id="authToggleText">Don't have an account?</span>
+          <a href="#" id="authToggleLink" style="color: var(--accent-primary); font-weight: 600;">Register Now</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Multi-Step Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-content" style="max-width: 750px;">
+      <button class="modal-close-btn" onclick="window.AuraApp.closeModal('checkoutModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="checkoutModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. User Dashboard & Order History View Overlay -->
+  <div class="modal-overlay" id="userDashboardModal">
+    <div class="modal-content" style="max-width: 950px;">
+      <button class="modal-close-btn" onclick="window.AuraApp.closeModal('userDashboardModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="userDashboardBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Admin Panel Dashboard Modal -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-content" style="max-width: 1100px;">
+      <button class="modal-close-btn" onclick="window.AuraApp.closeModal('adminModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="adminModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3 style="font-family: var(--font-heading);"><i class="fa-solid fa-bag-shopping" style="color: var(--accent-primary);"></i> Shopping Cart</h3>
+      <button class="icon-btn" onclick="window.AuraApp.toggleCartDrawer(false)"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-body" id="cartDrawerItems">
+      <!-- Cart Items -->
+    </div>
+    <div class="cart-footer">
+      <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+        <input type="text" id="couponInput" placeholder="Promo Code (e.g. WELCOME10)" style="flex:1; padding: 10px; background: var(--bg-primary); border: 1px solid var(--border-glass); color: var(--text-primary); border-radius: var(--radius-sm);">
+        <button class="btn-primary" id="applyCouponBtn" style="padding: 10px 16px;">Apply</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>Subtotal</span> <strong id="cartSubtotal">$0.00</strong></div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--success);"><span>Discount</span> <strong id="cartDiscount">-$0.00</strong></div>
+      <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;"><span>Total</span> <strong id="cartTotal" class="gradient-text">$0.00</strong></div>
+      <button class="btn-primary" id="checkoutTriggerBtn" style="width: 100%; justify-content: center;">
+        Proceed to Checkout <i class="fa-solid fa-credit-card"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING LIVE AI CHAT ASSISTANT WIDGET -->
+  <button class="chat-widget-btn" id="chatWidgetBtn" title="AI Support Assistant">
+    <i class="fa-solid fa-comments"></i>
+  </button>
+  <div class="chat-box" id="chatBox">
+    <div class="cart-header" style="background: var(--accent-gradient); color: #fff;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i class="fa-solid fa-robot"></i>
+        <strong>Aura AI Support</strong>
+      </div>
+      <button class="icon-btn" style="background: transparent; border: none; color: #fff;" onclick="document.getElementById('chatBox').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">Hello! 👋 Welcome to AuraMart. How can I assist you with products, orders, or discounts today?</div>
+    </div>
+    <div style="padding: 12px; border-top: 1px solid var(--border-subtle); display: flex; gap: 8px;">
+      <input type="text" id="chatInput" placeholder="Type your message..." style="flex:1; background: var(--bg-tertiary); border: 1px solid var(--border-glass); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-full);">
+      <button class="icon-btn" id="sendChatBtn" style="width: 36px; height: 36px;"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button class="back-to-top" id="backToTopBtn" title="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <a href="#" class="brand-logo" style="margin-bottom: 16px;">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Aura<span class="gradient-text">Mart</span></span>
+          </a>
+          <p style="color: var(--text-secondary); margin-bottom: 20px;">
+            Elevating your digital lifestyle with state-of-the-art electronics, acoustics, and smart home technology.
+          </p>
+          <div style="display: flex; gap: 12px;">
+            <a href="#" class="icon-btn"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="icon-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="icon-btn"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Featured Catalog</a></li>
+            <li><a href="#">Flash Sales</a></li>
+            <li><a href="#">Order Tracking</a></li>
+            <li><a href="#">Customer Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">2-Year Warranty</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Newsletter</h4>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">Subscribe to receive exclusive deals and new product releases.</p>
+          <div style="display: flex; gap: 8px;">
+            <input type="email" placeholder="Your email address" style="flex:1; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border-glass); color: var(--text-primary); border-radius: var(--radius-sm);">
+            <button class="btn-primary" style="padding: 10px 16px;">Join</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AuraMart Inc. All rights reserved. Built with Node.js, Express & Glassmorphism Design System.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Modular Frontend Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/components/ui.js"></script>
+  <script src="js/components/products.js"></script>
+  <script src="js/components/cart.js"></script>
+  <script src="js/components/checkout.js"></script>
+  <script src="js/components/userDashboard.js"></script>
+  <script src="js/components/adminDashboard.js"></script>
+  <script src="js/components/chatWidget.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

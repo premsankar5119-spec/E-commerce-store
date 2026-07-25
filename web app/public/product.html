@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Nexus Premium Store</title>
+    
+    <!-- CDNs and stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        .product-zoom-container {
+            position: relative;
+            background: rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-in;
+        }
+        .product-zoom-container img {
+            max-height: 90%;
+            max-width: 90%;
+            object-fit: contain;
+            transition: transform 0.1s ease-out;
+        }
+        .gallery-thumbs-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+        .gallery-thumb {
+            width: 70px;
+            height: 70px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            object-fit: contain;
+            padding: 4px;
+            cursor: pointer;
+            background: var(--bg-surface);
+            transition: border-color var(--transition-speed);
+        }
+        .gallery-thumb.active, .gallery-thumb:hover {
+            border-color: var(--primary);
+        }
+        .qty-selector-large {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            height: 48px;
+        }
+        .qty-selector-large button {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            width: 40px;
+            height: 100%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .qty-selector-large input {
+            width: 44px;
+            text-align: center;
+            font-weight: 700;
+            background: transparent;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Header -->
+    <header id="site-header"></header>
+
+    <main id="product-page-container">
+        
+        <!-- Breadcrumb navigation -->
+        <div style="background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 16px 0; margin-bottom: 40px;">
+            <div class="container" style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">
+                <a href="index.html">Home</a> &nbsp;/&nbsp; 
+                <span id="p-category" style="text-transform: uppercase;">Category</span> &nbsp;/&nbsp; 
+                <span id="p-title" style="color: var(--primary); font-weight:600;">Product Name</span>
+            </div>
+        </div>
+
+        <!-- Product Details Core Section -->
+        <section class="container" style="margin-bottom: 80px;">
+            <div class="cart-page-grid" style="grid-template-columns: 1.1fr 0.9fr;">
+                
+                <!-- Left Gallery -->
+                <div>
+                    <div class="product-zoom-container">
+                        <img id="p-main-img" src="" alt="Main Product Photo">
+                    </div>
+                    <div class="gallery-thumbs-row" id="p-gallery-thumbs">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right Information details -->
+                <div style="padding-left: 12px;">
+                    <span id="p-brand" style="text-transform:uppercase; font-size:12px; font-weight:700; color:var(--primary); letter-spacing:0.05em; display:block; margin-bottom:8px;">BRAND NAME</span>
+                    <h1 id="p-title-display" style="font-size:36px; margin-bottom:12px; font-family:var(--font-heading); line-height:1.2;">Product Title</h1>
+                    
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+                        <div id="p-stars-summary" style="color:#fbbf24; font-size:14px;"></div>
+                        <span id="p-rating-value" style="font-weight:700;">4.5</span>
+                        <span id="p-review-count" style="color:var(--text-muted); font-size:13px;">(0 reviews)</span>
+                        <span style="color:var(--border-color);">|</span>
+                        <span id="p-sku-wrap" style="font-size:12px; color:var(--text-muted);">SKU: <strong id="p-sku" style="color:var(--text-secondary);">N/A</strong></span>
+                    </div>
+
+                    <!-- Price layout -->
+                    <div style="margin-bottom:24px; display:flex; align-items:baseline; gap:16px;">
+                        <span id="p-price" style="font-size:32px; font-weight:800; font-family:var(--font-heading); color:var(--text-primary);">$0.00</span>
+                        <span id="p-old-price" style="font-size:20px; color:var(--text-muted); text-decoration:line-through; display:none;">$0.00</span>
+                        <span id="p-stock-status" style="font-size:14px; font-weight:600; margin-left:8px;">Availability</span>
+                    </div>
+
+                    <p id="p-desc" style="color:var(--text-secondary); font-size:15px; margin-bottom:32px;">Product description snippet...</p>
+
+                    <!-- Add items configs (color, size, quantity) -->
+                    <div class="checkout-card" style="padding: 20px; margin-bottom: 32px;">
+                        <div class="grid grid-cols-2" style="margin-bottom:20px;">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label">Select Color</label>
+                                <select class="form-control" id="p-color-select">
+                                    <option>Standard</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label">Select Size</label>
+                                <select class="form-control" id="p-size-select">
+                                    <option>Default</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+                            <div class="qty-selector-large">
+                                <button id="p-qty-minus">-</button>
+                                <input type="text" id="p-qty-input" value="1" readonly>
+                                <button id="p-qty-plus">+</button>
+                            </div>
+                            
+                            <button id="p-add-cart-btn" class="btn btn-secondary" style="height:48px; flex-grow:1;">
+                                <i class="fas fa-shopping-bag"></i> Add to Cart
+                            </button>
+                            
+                            <button id="p-buy-now-btn" class="btn btn-primary" style="height:48px; flex-grow:1;">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Technical specifications collapse sheet -->
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:16px;">Product Specifications</h3>
+                    <div id="p-specs-list" style="margin-bottom:40px;">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Customer reviews list and submissions -->
+        <section style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 80px 0;">
+            <div class="container grid grid-cols-2" style="align-items: start;">
+                
+                <!-- Left: reviews list -->
+                <div>
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:32px;">Customer Reviews</h2>
+                    <div id="p-reviews-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right: review form -->
+                <div class="checkout-card" style="position: sticky; top: 120px;">
+                    <h3 style="font-size:20px; font-weight:700; margin-bottom:24px;">Submit Your Feedback</h3>
+                    <form id="submit-review-form">
+                        <div class="form-group">
+                            <label class="form-label">Overall Rating Score</label>
+                            <select class="form-control" id="review-rating-select" required>
+                                <option value="5">5 Stars - Excellent</option>
+                                <option value="4">4 Stars - Very Good</option>
+                                <option value="3">3 Stars - Average</option>
+                                <option value="2">2 Stars - Poor</option>
+                                <option value="1">1 Star - Horrible</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Review Comment</label>
+                            <textarea class="form-control" id="review-comment-input" rows="4" placeholder="Write your feedback details here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Post Review</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Related products section -->
+        <section class="container" style="padding: 80px 0 20px;">
+            <div class="section-title-wrap">
+                <span class="section-subtitle">Suggestions</span>
+                <h2 class="section-title">Related Products</h2>
+            </div>
+            
+            <div class="grid grid-cols-4" id="related-products-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer mounts dynamically -->
+    <footer class="footer" id="site-footer"></footer>
+
+    <!-- Core Javascript Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        // Synchronize page h1 title text with loaded product
+        setTimeout(() => {
+            const el = document.getElementById('p-title-display');
+            if (el && el.textContent !== 'Product Title') {
+                document.title = `${el.textContent} | Nexus Premium Store`;
+            }
+        }, 500);
+    </script>
+</body>
+</html>

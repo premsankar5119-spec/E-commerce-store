@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Nexus Store</title>
+    
+    <!-- CDNs and stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Dynamic Header -->
+    <header id="site-header"></header>
+
+    <main id="dashboard-page-container" class="container" style="padding-bottom: 80px;">
+        
+        <div class="dashboard-grid">
+            
+            <!-- Left Sidebar Navigation -->
+            <aside class="dashboard-sidebar">
+                <div class="dashboard-avatar-container">
+                    <img id="profile-avatar-large" src="https://ui-avatars.com/api/?name=User" alt="Avatar" class="dashboard-avatar">
+                    <h3 id="profile-display-name" style="font-size:18px; font-weight:700;">Customer Name</h3>
+                    <p id="profile-display-email" style="font-size:13px; color:var(--text-muted);">customer@email.com</p>
+                </div>
+                
+                <ul class="dashboard-nav-list">
+                    <li class="dashboard-nav-item active" data-panel="dashboard-orders-panel">
+                        <a href="#"><i class="fas fa-shopping-bag"></i> Order History</a>
+                    </li>
+                    <li class="dashboard-nav-item" data-panel="dashboard-wishlist-panel">
+                        <a href="#"><i class="far fa-heart"></i> My Wishlist</a>
+                    </li>
+                    <li class="dashboard-nav-item" data-panel="dashboard-address-panel">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Saved Addresses</a>
+                    </li>
+                    <li class="dashboard-nav-item" data-panel="dashboard-settings-panel">
+                        <a href="#"><i class="fas fa-cog"></i> Account Settings</a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Right Main Panels -->
+            <section class="checkout-card" style="padding: 32px; min-height: 500px;">
+                
+                <!-- PANEL 1: ORDER HISTORY -->
+                <div id="dashboard-orders-panel" class="dashboard-panel">
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:24px; font-family:var(--font-heading); border-bottom:1px solid var(--border-color); padding-bottom:12px;">Order History & Tracking</h2>
+                    <div id="dashboard-orders-list">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </div>
+
+                <!-- PANEL 2: WISHLIST -->
+                <div id="dashboard-wishlist-panel" class="dashboard-panel" style="display:none;">
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:24px; font-family:var(--font-heading); border-bottom:1px solid var(--border-color); padding-bottom:12px;">My Wishlist Collection</h2>
+                    <div class="grid grid-cols-3" id="dashboard-wishlist-grid">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </div>
+
+                <!-- PANEL 3: SAVED ADDRESSES -->
+                <div id="dashboard-address-panel" class="dashboard-panel" style="display:none;">
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:24px; font-family:var(--font-heading); border-bottom:1px solid var(--border-color); padding-bottom:12px;">Saved Shipping Addresses</h2>
+                    
+                    <div id="dashboard-addresses-list" style="margin-bottom:40px; display:flex; flex-direction:column; gap:16px;">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:20px;">Add New Address</h3>
+                    <form id="add-address-form">
+                        <div class="grid grid-cols-2">
+                            <div class="form-group">
+                                <label class="form-label">Address Title Label</label>
+                                <input type="text" class="form-control" id="addr-title" placeholder="Home, Office, etc." required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Street Address line 1</label>
+                                <input type="text" class="form-control" id="addr-line1" placeholder="123 Main St" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2">
+                            <div class="form-group">
+                                <label class="form-label">Address line 2 (Optional)</label>
+                                <input type="text" class="form-control" id="addr-line2" placeholder="Suite, Apt #">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-control" id="addr-city" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3" style="gap:12px;">
+                            <div class="form-group">
+                                <label class="form-label">State</label>
+                                <input type="text" class="form-control" id="addr-state" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ZIP Code</label>
+                                <input type="text" class="form-control" id="addr-zip" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Country</label>
+                                <input type="text" class="form-control" id="addr-country" value="USA" required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:24px;">
+                            <label style="font-size:14px; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">
+                                <input type="checkbox" id="addr-default"> Make this default address
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Add Address</button>
+                    </form>
+                </div>
+
+                <!-- PANEL 4: ACCOUNT SETTINGS -->
+                <div id="dashboard-settings-panel" class="dashboard-panel" style="display:none;">
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:24px; font-family:var(--font-heading); border-bottom:1px solid var(--border-color); padding-bottom:12px;">Profile & Account Settings</h2>
+                    
+                    <form id="edit-profile-form">
+                        <div class="grid grid-cols-2">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="edit-profile-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" class="form-control" id="edit-profile-phone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Avatar Image URL</label>
+                            <input type="text" class="form-control" id="edit-profile-avatar" placeholder="https://unsplash.com/photo-...">
+                        </div>
+                        
+                        <hr style="border:none; border-top:1px solid var(--border-color); margin: 30px 0;">
+                        <h3 style="font-size:18px; font-weight:700; margin-bottom:20px;">Change Password</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="edit-profile-pass" placeholder="Leave blank to keep current password">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="margin-top:12px;">Save Profile Changes</button>
+                    </form>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer mounts dynamically -->
+    <footer class="footer" id="site-footer"></footer>
+
+    <!-- Core Javascript Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

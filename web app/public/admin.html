@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Nexus Control Panel</title>
+    
+    <!-- CDNs and stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Chart.js CDN for Analytics Graphic Renderers -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--border-color);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: var(--bg-base);
+            padding: 16px 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        tr:hover {
+            background-color: rgba(99, 102, 241, 0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Header -->
+    <header id="site-header"></header>
+
+    <main id="admin-page-container" class="container" style="padding-bottom: 80px;">
+        
+        <div class="dashboard-grid">
+            
+            <!-- Admin Sidebar Menu Selection -->
+            <aside class="dashboard-sidebar">
+                <div style="padding-bottom:16px; border-bottom:1px solid var(--border-color); margin-bottom:16px; text-align:center;">
+                    <div style="width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color:white; display:flex; justify-content:center; align-items:center; font-size:20px; margin: 0 auto 10px;">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 style="font-size:16px; font-weight:700;">Nexus Admin</h3>
+                    <span style="font-size:11px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em;">Security Console</span>
+                </div>
+                <ul class="dashboard-nav-list">
+                    <li class="admin-nav-item active" data-section="admin-overview-section">
+                        <a href="#"><i class="fas fa-chart-pie"></i> Overview Stats</a>
+                    </li>
+                    <li class="admin-nav-item" data-section="admin-products-section">
+                        <a href="#"><i class="fas fa-box"></i> Manage Products</a>
+                    </li>
+                    <li class="admin-nav-item" data-section="admin-orders-section">
+                        <a href="#"><i class="fas fa-receipt"></i> Customer Orders</a>
+                    </li>
+                    <li class="admin-nav-item" data-section="admin-users-section">
+                        <a href="#"><i class="fas fa-users"></i> Users Directory</a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Admin Sections panels -->
+            <section class="checkout-card" style="padding:32px; min-height:550px;">
+                
+                <!-- SECTION 1: OVERVIEW STATISTICS -->
+                <div id="admin-overview-section" class="admin-section">
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:24px; font-family:var(--font-heading); border-bottom:1px solid var(--border-color); padding-bottom:12px;">Sales Performance Analytics</h2>
+                    
+                    <!-- Sales counters -->
+                    <div class="admin-stats-row">
+                        <div class="stat-card">
+                            <div class="stat-card-icon"><i class="fas fa-dollar-sign"></i></div>
+                            <div>
+                                <div class="stat-card-number" id="stat-revenue">$0</div>
+                                <div class="stat-card-label">Total Net Revenue</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-icon"><i class="fas fa-shopping-bag"></i></div>
+                            <div>
+                                <div class="stat-card-number" id="stat-orders">0</div>
+                                <div class="stat-card-label">Incoming Orders</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+                            <div>
+                                <div class="stat-card-number" id="stat-users">0</div>
+                                <div class="stat-card-label">Active Customers</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-icon"><i class="fas fa-box"></i></div>
+                            <div>
+                                <div class="stat-card-number" id="stat-products">0</div>
+                                <div class="stat-card-label">Catalog Products</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts graphs visualization grid -->
+                    <div class="admin-charts-grid">
+                        <div class="checkout-card" style="padding:20px; height: 320px;">
+                            <h3 style="font-size:15px; font-weight:600; margin-bottom:16px;">Monthly Sales Velocity</h3>
+                            <div style="position:relative; height: calc(100% - 32px);">
+                                <canvas id="revenue-chart-canvas"></canvas>
+                            </div>
+                        </div>
+                        <div class="checkout-card" style="padding:20px; height: 320px;">
+                            <h3 style="font-size:15px; font-weight:600; margin-bottom:16px;">Category Share Distribution</h3>
+                            <div style="position:relative; height: calc(100% - 32px);">
+                                <canvas id="category-chart-canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Low Stock Alerts -->
+                    <div class="checkout-card" style="padding: 20px;">
+                        <h3 style="font-size:16px; font-weight:700; color:#ef4444; margin-bottom:16px;"><i class="fas fa-exclamation-triangle"></i> Low Stock Warnings (&lt; 15 units)</h3>
+                        <table style="width:100%;">
+                            <thead>
+                                <tr style="text-align:left; border-bottom:1px solid var(--border-color);">
+                                    <th style="padding:8px 0; background:none;">Item Name</th>
+                                    <th style="padding:8px 0; background:none;">Remaining Stock</th>
+                                    <th style="padding:8px 0; background:none; text-align:right;">Base Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-low-stock-tbody">
+                                <!-- Loaded dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: PRODUCTS CATALOG CONTROL (CRUD) -->
+                <div id="admin-products-section" class="admin-section" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; border-bottom:1px solid var(--border-color); padding-bottom:12px;">
+                        <h2 style="font-size:24px; font-weight:800; font-family:var(--font-heading); margin-bottom:0;">Product Inventory Manager</h2>
+                        <button class="btn btn-primary btn-sm" id="admin-add-product-btn"><i class="fas fa-plus"></i> Add Product</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Base Price</th>
+                                    <th>Stock</th>
+                                    <th style="text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody">
+                                <!-- Loaded dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: CUSTOMER ORDERS -->
+                <div id="admin-orders-section" class="admin-section" style="display:none;">
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:24px; font-family:var(--font-heading); border-bottom:1px solid var(--border-color); padding-bottom:12px;">Customer Orders logs</h2>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer Profile</th>
+                                    <th>Order Date</th>
+                                    <th>Net total</th>
+                                    <th>Delivery Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody">
+                                <!-- Loaded dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: USERS DIRECTORY -->
+                <div id="admin-users-section" class="admin-section" style="display:none;">
+                    <h2 style="font-size:24px; font-weight:800; margin-bottom:24px; font-family:var(--font-heading); border-bottom:1px solid var(--border-color); padding-bottom:12px;">Customer Directory logs</h2>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email Address</th>
+                                    <th>Phone</th>
+                                    <th>Registered On</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-customers-tbody">
+                                <!-- Loaded dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer mounts dynamically -->
+    <footer class="footer" id="site-footer"></footer>
+
+    <!-- Core Javascript Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

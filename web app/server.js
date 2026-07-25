@@ -1,66 +1,75 @@
 /**
- * AuraMart Main Express Application Server
- * Full-Stack Modern E-Commerce Platform
+ * Premium E-Commerce Website Backend
+ * Main Application Server Entry Point (Express.js)
  */
 
 const express = require('express');
-const cors = require('cors');
 const path = require('path');
-const { initDatabase } = require('./server/db');
-
-// Import Route Handlers
-const authRoutes = require('./server/routes/authRoutes');
-const productRoutes = require('./server/routes/productRoutes');
-const cartRoutes = require('./server/routes/cartRoutes');
-const wishlistRoutes = require('./server/routes/wishlistRoutes');
-const orderRoutes = require('./server/routes/orderRoutes');
-const reviewRoutes = require('./server/routes/reviewRoutes');
-const adminRoutes = require('./server/routes/adminRoutes');
+const cors = require('cors');
+const db = require('./config/db');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 
-// Initialize JSON database
-initDatabase();
-
-// Middleware
+// Enable Cross-Origin Resource Sharing
 app.use(cors());
-app.use(express.json({ limit: '10mb' }));
+
+// Body parser middleware for handling JSON payloads and urlencoded data
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static assets from 'public' directory
+// Serve static frontend assets from the public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Request logger
+// Log requests in development
 app.use((req, res, next) => {
-  console.log(`[${new Date().toLocaleTimeString()}] ${req.method} ${req.url}`);
-  next();
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+    next();
 });
 
-// API Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/cart', cartRoutes);
-app.use('/api/wishlist', wishlistRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/reviews', reviewRoutes);
-app.use('/api/admin', adminRoutes);
+// Import API Routers
+const authRoutes = require('./routes/auth');
+const productRoutes = require('./routes/products');
+const orderRoutes = require('./routes/orders');
+const adminRoutes = require('./routes/admin');
 
-// Fallback route for SPA navigation
+// Mount API routes
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/orders', orderRoutes);
+app.use('/api/v1/admin', adminRoutes);
+
+// Fallback: For non-API routes, serve index.html (or let frontend handle it)
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    if (!req.path.startsWith('/api/')) {
+        res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    } else {
+        res.status(404).json({ success: false, message: 'API endpoint not found' });
+    }
 });
 
-// Error handling middleware
+// Global Error Handler
 app.use((err, req, res, next) => {
-  console.error('Unhandled Server Error:', err.stack);
-  res.status(500).json({ success: false, message: 'Internal server error occurred.' });
+    console.error('Unhandled Server Error:', err);
+    res.status(500).json({
+        success: false,
+        message: 'A server-side error occurred',
+        error: process.env.NODE_ENV === 'development' ? err.message : {}
+    });
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`====================================================`);
-  console.log(`🚀 AuraMart Full-Stack Platform is Live!`);
-  console.log(`🌐 URL: http://localhost:${PORT}`);
-  console.log(`====================================================`);
-});
+// Initialize DB and start server
+db.initDB()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`===================================================`);
+            console.log(` E-Commerce server running on port: ${PORT}`);
+            console.log(` Local URL: http://localhost:${PORT}`);
+            console.log(` Mode: Live Database-Driven Backend (SQLite)`);
+            console.log(`===================================================`);
+        });
+    })
+    .catch(err => {
+        console.error('Database initialization failed. Server cannot start.', err);
+        process.exit(1);
+    });

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart & Checkout | Nexus Store</title>
+    
+    <!-- CDNs and stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Dynamic Header -->
+    <header id="site-header"></header>
+
+    <main id="cart-page-container" class="container" style="padding: 40px 24px; min-height: 70vh;">
+        
+        <!-- Wizard progress nodes -->
+        <div class="wizard-steps" id="checkout-wizard-panel">
+            <div class="wizard-step-node active" title="Review Cart">1</div>
+            <div class="wizard-step-node" title="Shipping Address">2</div>
+            <div class="wizard-step-node" title="Secure Payment">3</div>
+        </div>
+
+        <!-- Empty State Illustration -->
+        <div id="cart-empty-state" class="checkout-card" style="display:none; text-align:center; padding: 80px 20px;">
+            <i class="fas fa-shopping-basket" style="font-size: 5rem; color:var(--text-muted); margin-bottom:24px; display:block;"></i>
+            <h2 style="font-size: 24px; font-weight:700; margin-bottom:12px;">Your shopping cart is empty</h2>
+            <p style="color:var(--text-secondary); margin-bottom:32px; max-width: 400px; margin-left:auto; margin-right:auto;">Looks like you haven't added anything to your cart yet. Explore our premium store to discover amazing designs.</p>
+            <a href="index.html" class="btn btn-primary">Start Shopping</a>
+        </div>
+
+        <!-- Main Cart Grid -->
+        <div class="cart-page-grid" id="cart-main-grid">
+            
+            <!-- Left Side: Wizard Panels -->
+            <div>
+                
+                <!-- STEP 1: CART ITEMS PANEL -->
+                <div id="cart-content-panel" class="checkout-card">
+                    <h3 style="font-size: 20px; font-weight:700; margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:12px;">Review Shopping Items</h3>
+                    <div id="cart-items-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <div style="margin-top: 24px; text-align:right;">
+                        <button class="btn btn-primary" id="proceed-to-address-btn">
+                            Proceed to Shipping <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: SHIPPING ADDRESS PANEL (Hidden initially) -->
+                <div id="checkout-address-panel" class="checkout-card" style="display:none;">
+                    <h3 style="font-size: 20px; font-weight:700; margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:12px;">Shipping Information</h3>
+                    
+                    <!-- Pre-saved address loader option -->
+                    <div class="form-group" id="saved-address-selector-wrap" style="display:none; margin-bottom: 24px; background: rgba(99,102,241,0.06); padding:16px; border-radius: var(--border-radius-sm); border:1px dashed var(--border-color-glow);">
+                        <label class="form-label" style="color: var(--primary); font-weight:600;"><i class="fas fa-address-book" style="margin-right:6px;"></i>Quick Autofill Presaved Address</label>
+                        <select class="form-control" id="pre-saved-address-select"></select>
+                    </div>
+
+                    <div class="grid grid-cols-2">
+                        <div class="form-group">
+                            <label class="form-label">Shipping Address line 1</label>
+                            <input type="text" class="form-control" id="ship-addr1" placeholder="Street Address, P.O. box" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address line 2 (Optional)</label>
+                            <input type="text" class="form-control" id="ship-addr2" placeholder="Apartment, suite, unit, building">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3" style="gap:12px;">
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" id="ship-city" placeholder="City" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State / Province</label>
+                            <input type="text" class="form-control" id="ship-state" placeholder="State" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ZIP / Postal Code</label>
+                            <input type="text" class="form-control" id="ship-zip" placeholder="ZIP" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Country</label>
+                        <input type="text" class="form-control" id="ship-country" value="USA" required>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; margin-top:24px;">
+                        <button class="btn btn-secondary btn-sm" onclick="window.location.reload()"><i class="fas fa-chevron-left"></i> Back</button>
+                        <button class="btn btn-primary" id="proceed-to-payment-btn">Proceed to Payment <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: SECURE PAYMENT PANEL (Hidden initially) -->
+                <div id="checkout-payment-panel" class="checkout-card" style="display:none;">
+                    <h3 style="font-size: 20px; font-weight:700; margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:12px;">Secure Payment Gateway</h3>
+                    
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label class="form-label">Select Payment Method</label>
+                        <div style="display:flex; flex-direction:column; gap:12px;">
+                            <label style="border:1px solid var(--border-color); padding:16px; border-radius: var(--border-radius-sm); display:flex; align-items:center; gap:12px; cursor:pointer;">
+                                <input type="radio" name="payment-method" value="Stripe" checked>
+                                <span style="font-weight:600;"><i class="fab fa-cc-stripe" style="color:var(--primary); margin-right:6px; font-size:1.2rem;"></i> Credit or Debit Card (Stripe Gateway)</span>
+                            </label>
+                            <label style="border:1px solid var(--border-color); padding:16px; border-radius: var(--border-radius-sm); display:flex; align-items:center; gap:12px; cursor:pointer;">
+                                <input type="radio" name="payment-method" value="PayPal">
+                                <span style="font-weight:600;"><i class="fab fa-paypal" style="color:#003087; margin-right:6px; font-size:1.2rem;"></i> PayPal Payment Integration</span>
+                            </label>
+                            <label style="border:1px solid var(--border-color); padding:16px; border-radius: var(--border-radius-sm); display:flex; align-items:center; gap:12px; cursor:pointer;">
+                                <input type="radio" name="payment-method" value="COD">
+                                <span style="font-weight:600;"><i class="fas fa-truck" style="color:var(--accent); margin-right:6px; font-size:1.2rem;"></i> Cash on Delivery (COD)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Credit card fields -->
+                    <div id="credit-card-inputs-wrap" style="background:rgba(0,0,0,0.02); padding:20px; border-radius:var(--border-radius-sm); margin-bottom:24px; border:1px solid var(--border-color);">
+                        <div class="form-group">
+                            <label class="form-label">Name on Card</label>
+                            <input type="text" class="form-control" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Card Number</label>
+                            <input type="text" class="form-control" placeholder="4242 4242 4242 4242">
+                        </div>
+                        <div class="grid grid-cols-2">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="text" class="form-control" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label">CVC Code</label>
+                                <input type="text" class="form-control" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between;">
+                        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('checkout-payment-panel').style.display='none'; document.getElementById('checkout-address-panel').style.display='block';"><i class="fas fa-chevron-left"></i> Back</button>
+                        <button class="btn btn-primary" id="complete-order-btn">Place Order</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: ORDER SUCCESS PANEL (Hidden initially) -->
+                <div id="checkout-success-panel" class="checkout-card" style="display:none; text-align:center; padding: 48px 24px;">
+                    <i class="fas fa-check-circle" style="font-size: 5rem; color:var(--accent); margin-bottom:20px;"></i>
+                    <h2 style="font-size: 28px; font-weight:800; margin-bottom:12px; font-family:var(--font-heading);">Order Placed Successfully!</h2>
+                    <p style="color:var(--text-secondary); margin-bottom:16px;">Thank you for shopping with Nexus. Your order has been recorded.</p>
+                    
+                    <div style="background-color: var(--bg-base); padding: 16px; border-radius: var(--border-radius-sm); max-width:320px; margin: 0 auto 32px; border:1px solid var(--border-color);">
+                        <span style="font-size: 13px; color:var(--text-muted); text-transform:uppercase; font-weight:700; display:block; margin-bottom:4px;">Order Tracking Number</span>
+                        <strong id="success-order-num" style="font-size:18px; font-family:monospace; color:var(--primary);">ORD-20260722-1004</strong>
+                    </div>
+
+                    <div style="display:flex; gap:16px; justify-content:center;">
+                        <a href="dashboard.html" class="btn btn-secondary">Track Orders</a>
+                        <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Order Summary Card -->
+            <div id="cart-summary-card" class="checkout-card" style="position: sticky; top: 120px;">
+                <h3 style="font-size: 20px; font-weight:700; margin-bottom:20px; border-bottom: 1px solid var(--border-color); padding-bottom:12px;">Order Summary</h3>
+                
+                <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                    <span style="color:var(--text-secondary);">Subtotal Price</span>
+                    <span id="summary-subtotal" style="font-weight:600;">$0.00</span>
+                </div>
+
+                <!-- Active promo discount coupon row -->
+                <div id="cart-summary-coupon-row" style="display:none; justify-content:space-between; margin-bottom:12px; color: var(--accent); font-weight:600;">
+                    <span id="coupon-row-lbl">Coupon</span>
+                    <span id="coupon-row-val">-$0.00</span>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                    <span style="color:var(--text-secondary);">Estimated Sales Tax (8%)</span>
+                    <span id="summary-tax" style="font-weight:600;">$0.00</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:24px;">
+                    <span style="color:var(--text-secondary);">Shipping Cost</span>
+                    <span id="summary-shipping" style="font-weight:600;">$0.00</span>
+                </div>
+                
+                <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-color); padding-top:16px; margin-bottom:32px;">
+                    <strong style="font-size:18px;">Total Bill</strong>
+                    <strong id="summary-total" style="font-size:22px; font-family:var(--font-heading); color:var(--primary);">$0.00</strong>
+                </div>
+
+                <!-- Coupon Form input -->
+                <form id="apply-coupon-form" style="display:flex; gap:8px;">
+                    <input type="text" class="form-control" id="coupon-input" placeholder="Promo code (SAVE10)" required style="padding: 10px 14px;">
+                    <button class="btn btn-secondary btn-sm" type="submit" style="border-radius: var(--border-radius-sm);">Apply</button>
+                </form>
+                <span style="font-size:11px; color:var(--text-muted); display:block; margin-top:6px; font-weight:500;">Try coupon code WELCOME20 or SUPERDEAL50 for major discounts!</span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer mounts dynamically -->
+    <footer class="footer" id="site-footer"></footer>
+
+    <!-- Core Javascript Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        // Check dynamic CC input visibility
+        const radiogroup = document.getElementsByName('payment-method');
+        radiogroup.forEach(radio => {
+            radio.onchange = () => {
+                const ccWrap = document.getElementById('credit-card-inputs-wrap');
+                if (ccWrap) {
+                    ccWrap.style.display = radio.value === 'COD' ? 'none' : 'block';
+                }
+            };
+        });
+    </script>
+</body>
+</html>

@@ -1,119 +1,95 @@
-# AuraMart — Modern Premium Full-Stack E-Commerce Platform
+# Premium E-Commerce Storefront (Nexus Store)
 
-AuraMart is a **fully responsive, premium-quality full-stack e-commerce web platform** built with Node.js, Express, a custom zero-dependency JSON/SQLite database persistence engine, and a Glassmorphism frontend design system.
+Nexus is a premium-quality, fully responsive full-stack e-commerce web application featuring a modern glassmorphism design system. 
 
----
-
-## 🌟 Key Features
-
-### 🎨 Design System & UI/UX
-- **Glassmorphism Aesthetics**: Modern translucent panels (`backdrop-filter: blur(16px)`), vibrant gradients, soft elevation shadows, and micro-interactions.
-- **Theme Switcher**: Instant Dark Mode and Light Mode toggling with persistent user preference saved in local storage.
-- **Multi-Currency & Multi-Language**: Live currency converter ($ USD, € EUR, £ GBP, ₹ INR) and language selector.
-- **Responsive Layout**: Mobile navigation drawer, responsive grids for catalog and dashboards, and custom scrollbar styling.
-- **Loading Telemetry**: Skeleton loaders, animated number counters, and toast notification popups.
-
-### 🛒 E-Commerce Features
-- **Hero Swiper Carousel**: Dynamic promotional banner slider with call-to-actions.
-- **Flash Sales Engine**: Live countdown timer for time-sensitive product discounts.
-- **Product Quick View Modal**: Multi-image thumbnail gallery with image zoom, color and size variant selectors, technical specs, customer review breakdown, and write-review form.
-- **Instant Search & Autocomplete**: Real-time search with dropdown suggestions and simulated voice search assistant.
-- **Slide-out Cart Drawer**: Live item count badge, promo coupon validator (e.g. `WELCOME10`), discount calculator, and tax estimates.
-- **Multi-Step Checkout Wizard**: Shipping address selection, delivery speed choice, integrated payment options (Credit Card with card formatting, PayPal, Razorpay, UPI, Cash on Delivery).
-- **Downloadable Invoices**: Printable/downloadable HTML & SVG invoice generation per order.
-
-### 👤 User & Admin Dashboards
-- **User Account Center**: Profile management, order history timeline with status tracker (`Placed` → `Processing` → `Shipped` → `Out for Delivery` → `Delivered`), saved wishlist items, and default shipping addresses.
-- **Admin Control Center**: Integrated Chart.js analytics for monthly revenue trends and order volumes, product inventory manager (Add/Edit/Delete products), and order status manager.
-- **AI Live Chat Support**: Floating live chat widget with automated responses for customer inquiries, discounts, and order tracking.
+It implements a complete shopping flow: dynamic catalog querying, search suggestion autocomplete filters, item parameter configuration, coupon code discounts, a multi-step checkout wizard, an interactive customer profile panel, and an administrator analytical CRUD dashboard.
 
 ---
 
-## 🛠 Technology Stack
+## 🚀 Dual-Mode Running Options
 
-- **Frontend**: HTML5, CSS3 (Custom Properties & Animations), ES6+ JavaScript, Swiper.js, Chart.js, FontAwesome 6, Google Fonts (`Inter` & `Poppins`).
-- **Backend**: Node.js, Express.js REST API framework, CORS, JSONWebToken authentication, Bcrypt password hashing.
-- **Database**: Zero-dependency file-backed JSON/SQLite storage engine (`server/data/ecommerce_db.json`) pre-seeded with 20+ realistic products, categories, reviews, orders, and promo coupons.
+To ensure maximum portability and ease of testing, this project includes a **Dual-Mode API Service Wrapper (`public/js/api.js`)**. You can execute the app in two ways:
 
----
+### Mode 1: Zero-Install Client Simulator (Recommended for instant testing)
+If Node.js is not active or installed on your host machine, you can open and test the site instantly by double-clicking:
+📂 **[public/index.html](file:///c:/Users/midov/OneDrive/Apps/to%20do/web%20app/public/index.html)** in any web browser.
 
-## 📂 File Structure
-
-```
-c:/Users/midov/OneDrive/Apps/to do/web app/
-├── package.json                    # Node.js project configuration
-├── server.js                       # Main Express application server
-├── server/
-│   ├── db.js                       # Database engine & seed data loader
-│   ├── middleware/
-│   │   └── authMiddleware.js       # JWT auth & admin middleware
-│   └── routes/
-│       ├── adminRoutes.js          # Admin dashboard analytics & product management
-│       ├── authRoutes.js           # User login, registration, password reset
-│       ├── cartRoutes.js           # Cart operations & coupon application
-│       ├── orderRoutes.js          # Order placement, tracking & invoice generator
-│       ├── productRoutes.js        # Catalog, search autocomplete, category filtering
-│       ├── reviewRoutes.js         # Customer review submission & ratings
-│       └── wishlistRoutes.js       # Saved wishlist toggle
-├── public/
-│   ├── index.html                  # Master HTML5 single-page view structure
-│   ├── css/
-│   │   └── styles.css              # 1,000+ line Glassmorphism CSS design system
-│   └── js/
-│       ├── api.js                  # REST API client module
-│       ├── app.js                  # Main application state & router orchestrator
-│       └── components/
-│           ├── adminDashboard.js   # Chart.js analytics & inventory manager
-│           ├── cart.js             # Cart drawer component
-│           ├── chatWidget.js       # AI live chat assistant widget
-│           ├── checkout.js         # Multi-step checkout wizard
-│           ├── products.js         # Product grid/list renderer & quick view modal
-│           ├── ui.js               # Toast notifications & modal manager
-│           └── userDashboard.js    # User profile & order history timeline
-└── README.md                       # Comprehensive platform documentation
-```
+- **How it works:** The frontend detects that the backend server is offline and triggers a simulated client database class (`MockDatabase`) powered by `localStorage`.
+- **Supported features:** Complete registration/login, adding reviews, editing account profiles, saved address additions, cart operations with tax/shipping calculations, coupon drops, place order wizards with payment gateway simulation, expanding order status trackers, and administrative product CRUD operations. All modifications persist inside your browser cache.
 
 ---
 
-## 🚀 Running the Platform Locally
+### Mode 2: Live Server-Driven Full-Stack Backend
+Once Node.js is available on your local system, you can boot the live, database-backed Express server:
 
-1. **Ensure Node.js is installed** on your system.
-2. Open terminal in the project directory:
+1. Open a terminal in the project root directory.
+2. Install npm dependencies:
    ```bash
-   cd "c:/Users/midov/OneDrive/Apps/to do/web app"
+   npm install
    ```
-3. **Start the Express Server**:
+3. Boot the Express server:
    ```bash
    npm start
    ```
-   *(or `node server.js`)*
-4. **Open your browser** and navigate to:
-   ```
-   http://localhost:3000
-   ```
+4. Open your browser and navigate to: **`http://localhost:5000`**
+
+- **Database:** It connects automatically to a self-contained local SQLite database file `ecommerce.db` generated at boot time.
+- **Backend Architecture:** The Express server handles API routing, authorization filters (JWT), password cryptography (`bcryptjs`), and inventory adjustments inside SQL transaction logic.
 
 ---
 
-## 🌐 REST API Endpoints Overview
+## 🔑 Default Accounts (For Testing)
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| **GET** | `/api/products` | Get products with search, category, price, and rating filters |
-| **GET** | `/api/products/search/suggestions` | Instant search autocomplete suggestions |
-| **GET** | `/api/products/categories` | List product categories |
-| **GET** | `/api/products/:id` | Get product details, specs, and reviews |
-| **POST** | `/api/auth/register` | Register new user account |
-| **POST** | `/api/auth/login` | Login user & issue JWT token |
-| **GET** | `/api/cart` | Get current shopping cart |
-| **POST** | `/api/cart/add` | Add product item to cart |
-| **POST** | `/api/cart/apply-coupon` | Validate promo code (e.g. `WELCOME10`) |
-| **POST** | `/api/orders` | Place new order & compute tax/shipping |
-| **GET** | `/api/orders/:id/invoice` | Generate printable HTML invoice |
-| **GET** | `/api/admin/dashboard` | Get revenue analytics & Chart.js data |
-| **POST** | `/api/admin/products` | Add new product to inventory |
-| **PUT** | `/api/admin/orders/:id/status` | Update order delivery timeline status |
+You can sign in using these default seeded accounts for both Client Simulator and Live Server mode:
+
+### 1. Customer Account
+* **Email:** `john@gmail.com`
+* **Password:** `user123`
+* **Features:** Reviews submission, cart management, checking order histories and timeline statuses, address updates.
+
+### 2. Administrator Console
+* **Email:** `admin@store.com`
+* **Password:** `admin123`
+* **Features:** Total sales analytics charts (Chart.js), order status revisions (delivering, shipping), products CRUD (edit prices, stock counters, insert brand items).
 
 ---
 
-## 📄 License & Credits
-Built for modern e-commerce portfolios with high-grade visual aesthetics and clean software architecture.
+## 📁 Project Architecture & Files
+
+```
+/
+├── package.json          - Project dependencies & run configurations
+├── server.js            - Main Express.js backend server entry point
+├── config/
+│   └── db.js            - SQLite database configuration & seeded tables
+├── middleware/
+│   └── auth.js          - JWT token authorization middleware
+├── routes/
+│   ├── auth.js          - User credentials, profile and address API routes
+│   ├── products.js      - Products catalog, search and reviews API routes
+│   ├── orders.js        - Coupon validation and checkout placement API routes
+│   └── admin.js         - Admin analytics, inventory CRUD and orders moderations
+├── public/              - Static frontend assets served by Express
+│   ├── index.html       - E-Commerce main landing page
+│   ├── product.html     - Product details, zoom galleries, and review forms
+│   ├── cart.html        - Shopping bag checkout wizard
+│   ├── dashboard.html   - Customer tracking panel and address forms
+│   ├── admin.html       - Administrator metrics dashboard
+│   ├── css/
+│   │   └── styles.css   - CSS3 design system with dark/light mode variables
+│   └── js/
+│       ├── api.js       - API client wrapper with LocalStorage simulated database
+│       ├── components.js - Modular HTML elements renderer and Toast notifications
+│       ├── app.js       - Core page controller and actions mapper
+│       └── charts.js    - Chart.js loaders for sales trends graphs
+└── README.md            - Technical developer guide
+```
+
+---
+
+## 🎨 UI/UX Specifications
+
+- **Glassmorphism:** Navigation menus and modals utilize frosted-glass overlay backing (`backdrop-filter: blur(16px)`).
+- **Responsive Layout:** Adaptive styles adjust between mobile phones, tablets, and full desktops using CSS Grid and Flexible layouts.
+- **Micro-interactions:** Interactive elements have smooth hover transitions, card glowing borders, floating input highlights, and animated toast notifications.
+- **Dark/Light mode:** Synchronized dark mode switches body backgrounds between clean white surfaces and deep dark space backdrops without screen flickering.

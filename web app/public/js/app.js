@@ -256,6 +256,15 @@ window.AuraApp = {
       });
     }
 
+    // Progress Dashboard Button
+    const progressBtn = document.getElementById('progressDashboardBtn');
+    if (progressBtn) {
+      progressBtn.addEventListener('click', () => {
+        window.AuraProgress.render();
+        window.AuraUI.openModal('progressModal');
+      });
+    }
+
     // Search Autocomplete
     const searchInput = document.getElementById('searchInput');
     const suggestionsDropdown = document.getElementById('searchSuggestions');

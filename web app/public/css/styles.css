@@ -1000,3 +1000,306 @@ body {
     font-size: 1.7rem;
   }
 }
+
+/* ==========================================================================
+   Progress Dashboard Styles
+   ========================================================================== */
+
+/* Live Dot Pulse */
+.pd-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--success);
+  display: inline-block;
+  animation: pdPulse 1.6s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(16,185,129,0.6);
+}
+@keyframes pdPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0);   }
+}
+
+/* Header */
+.pd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Section blocks */
+.pd-section {
+  margin-bottom: 36px;
+}
+.pd-section-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pd-section-title i {
+  color: var(--accent-primary);
+}
+
+/* ── KPI Ring Cards ─────────────────────────────────────── */
+.pd-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.pd-kpi-card {
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  animation: pdFadeUp 0.5s ease both;
+}
+.pd-kpi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 28px rgba(var(--ring-color, 99 102 241) / 0.25);
+}
+
+.pd-ring-wrap {
+  position: relative;
+  width: 110px;
+  height: 110px;
+}
+.pd-ring-svg {
+  width: 110px;
+  height: 110px;
+}
+.pd-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pd-ring-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.pd-ring-pct {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.pd-kpi-icon {
+  font-size: 1.3rem;
+}
+.pd-kpi-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ── Goal Tracker Bars ──────────────────────────────────── */
+.pd-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.pd-goal-card {
+  padding: 20px;
+  animation: pdFadeUp 0.5s ease both;
+}
+.pd-goal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+.pd-goal-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.pd-goal-vals {
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pd-goal-bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.pd-goal-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  width: 0%;
+}
+.pd-goal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pd-goal-pct-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.pd-achieved-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(16,185,129,0.15);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* ── Chart Cards ────────────────────────────────────────── */
+.pd-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 860px) {
+  .pd-charts-row { grid-template-columns: 1fr; }
+}
+
+.pd-chart-card {
+  padding: 24px;
+}
+.pd-chart-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pd-chart-title i {
+  color: var(--accent-primary);
+}
+
+/* ── Bottom Row (Activity + Milestones) ─────────────────── */
+.pd-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .pd-bottom-row { grid-template-columns: 1fr; }
+}
+
+/* Activity Feed */
+.pd-activity-card {
+  padding: 24px;
+}
+.pd-activity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.pd-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  animation: pdFadeUp 0.4s ease both;
+}
+.pd-activity-item:last-child {
+  border-bottom: none;
+}
+.pd-activity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.pd-activity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.pd-activity-text small {
+  font-size: 0.75rem;
+}
+
+/* Milestones */
+.pd-milestones-col {}
+.pd-milestones-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pd-milestone-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  transition: all var(--transition-fast);
+}
+.pd-milestone-card.achieved {
+  background: linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(168,85,247,0.12) 100%);
+  border-color: rgba(99,102,241,0.3);
+}
+.pd-milestone-card.locked {
+  background: var(--bg-secondary);
+  opacity: 0.55;
+}
+.pd-milestone-card.achieved:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-glow);
+}
+.pd-ms-icon {
+  font-size: 1.4rem;
+  width: 28px;
+  text-align: center;
+}
+.pd-milestone-card.achieved .pd-ms-icon { color: var(--accent-primary); }
+.pd-milestone-card.locked   .pd-ms-icon { color: var(--text-muted); }
+.pd-ms-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pd-ms-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.pd-ms-status {
+  margin-left: auto;
+  font-size: 1rem;
+}
+.pd-milestone-card.achieved .pd-ms-status { color: var(--success); }
+.pd-milestone-card.locked   .pd-ms-status { color: var(--text-muted); }
+
+/* Entry animation */
+@keyframes pdFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
